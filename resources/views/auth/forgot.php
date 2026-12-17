@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forgot password</title><link rel="stylesheet" href="<?=e(app_url("assets/css/app.css"))?>"></head><body><main class="auth-wrap"><div class="card auth-card"><h1>Forgot password</h1>
+<?php if(!empty($sent)):?><div class="alert alert-success">If that email exists, a reset link has been sent (or logged for your admin if email is not configured).</div><?php endif;?>
+<form method="post" action="<?=e(app_url("forgot-password"))?>"><?=csrf_field()?><label>Email<input type="email" name="email" required></label><button class="btn btn-primary btn-block">Send reset link</button></form>
+<p class="muted center"><a href="<?=e(app_url("login"))?>">Back to login</a></p></div></main></body></html>

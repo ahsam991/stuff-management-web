@@ -1,0 +1,15 @@
+<?php $isEdit=!empty($row); $title=($isEdit?"Edit ":"New ").rtrim($mod["label"],"s"); ?>
+<div class="card"><h1><?=e($title)?></h1>
+<?php if($slug==="payroll-items"||$slug==="payroll-runs"):?><div class="alert alert-error">Payroll records only — tax/NI are manual fields. This is <strong>not</strong> a statutory HMRC PAYE/NI calculation.</div><?php endif;?>
+<form method="post" enctype="multipart/form-data" action="<?=e(app_url($slug.($isEdit?"/".$row["id"]:"")))?>"><?=csrf_field()?>
+<?php if($slug==="companies"&&\App\Services\AuthService::isSuper($user)):?><label>Organisation<select name="organisation_id"><?php foreach(\App\Controllers\CrudController::fkOptions("organisations") as $id=>$lab):?><option value="<?=e($id)?>" <?=($isEdit&&$row["organisation_id"]==$id)?"selected":""?>><?=e($lab)?></option><?php endforeach;?></select></label><?php endif;?>
+<div class="grid2">
+<?php foreach($mod["fields"] as $f): $n=$f["name"]; $v=$isEdit?($row[$n]??""):old($n); if($f["type"]==="datetime"&&$v) $v=str_replace(" ","T",substr($v,0,16)); ?>
+<?php if($f["type"]==="checkbox"):?><label class="check"><input type="checkbox" name="<?=e($n)?>" value="1" <?=$v?"checked":""?>> <?=e(field_label($n))?></label>
+<?php elseif($f["type"]==="textarea"):?><label class="span2"><?=e(field_label($n))?><?=$f["required"]?" *":""?><textarea name="<?=e($n)?>" rows="3" <?=$f["required"]?"required":""?>><?=e($v)?></textarea></label>
+<?php elseif($f["type"]==="select"):?><label><?=e(field_label($n))?><?=$f["required"]?" *":""?><select name="<?=e($n)?>" <?=$f["required"]?"required":""?>><?php foreach($f["options"] as $o):?><option value="<?=e($o)?>" <?=$v==$o?"selected":""?>><?=e($o===""?"—":labelize($o))?></option><?php endforeach;?></select></label>
+<?php elseif($f["type"]==="fk"):?><label><?=e(field_label($n))?><?=$f["required"]?" *":""?><select name="<?=e($n)?>" <?=$f["required"]?"required":""?>><option value="">— Select —</option><?php foreach(\App\Controllers\CrudController::fkOptions($f["options"]) as $id=>$lab):?><option value="<?=e($id)?>" <?=$v==$id?"selected":""?>><?=e($lab)?></option><?php endforeach;?></select></label>
+<?php elseif($f["type"]==="file"):?><label><?=e(field_label($n))?> (PDF/image/doc, max 10 MB, stored privately)<input type="file" name="<?=e($n)?>" accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.doc,.docx,.xls,.xlsx,.csv,.txt"></label>
+<?php else: $type=["money"=>"number","number"=>"number"][$f["type"]]??$f["type"];?><label><?=e(field_label($n))?><?=$f["required"]?" *":""?><?php if($n==="password"&&$isEdit):?> <small class="muted">(leave blank to keep)</small><?php endif;?><input type="<?=e($type)?>" name="<?=e($n)?>" value="<?=e($n==="password"?"":$v)?>" <?=$f["type"]==="money"||$f["type"]==="number"?"step=\"any\"":""?> <?=$f["required"]&&!($n==="password"&&$isEdit)?"required":""?>><?php if(!empty($f["help"])):?><small class="muted"><?=e($f["help"])?></small><?php endif;?></label><?php endif;?>
+<?php endforeach;?></div>
+<div class="actions"><button class="btn btn-primary" type="submit">Save</button><a class="btn btn-ghost" href="<?=e(app_url($slug))?>">Cancel</a></div></form></div>

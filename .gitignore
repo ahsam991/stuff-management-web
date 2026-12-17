@@ -1,0 +1,19 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Private uploads, exports and logs: never published
+storage/*
+!storage/.htaccess
+!storage/**/.htaccess
+!storage/**/.gitkeep
+storage/logs/*
+public/uploads/*
+!public/uploads/.htaccess
+!public/uploads/.gitkeep
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp

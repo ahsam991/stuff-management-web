@@ -1,0 +1,6 @@
+<div class="card narrow"><h1>Generate Payroll</h1><div class="alert alert-error">This creates payroll <strong>records</strong> from approved attendance hours × salary rates, plus overtime. Tax, NI and other deductions are manual fields you edit per employee. It is <strong>not</strong> a statutory HMRC PAYE/NI/pension engine and does not submit RTI.</div>
+<form method="post" action="<?=e(app_url("payroll/generate"))?>"><?=csrf_field()?>
+<label>Company<select name="company_id" required><option value="">— Select —</option><?php foreach(\App\Controllers\CrudController::fkOptions("companies") as $id=>$lab):?><option value="<?=e($id)?>"><?=e($lab)?></option><?php endforeach;?></select></label>
+<label>Payroll period<select name="period_id" required><option value="">— Select —</option><?php foreach(\App\Controllers\CrudController::fkOptions("payroll_periods") as $id=>$lab):?><option value="<?=e($id)?>"><?=e($lab)?></option><?php endforeach;?></select></label>
+<button class="btn btn-primary">Generate draft payroll</button></form>
+<p class="muted">Need a period first? <a href="<?=e(app_url("payroll-periods/create"))?>">Create payroll period</a>. Generating twice for the same period/company is blocked.</p></div>

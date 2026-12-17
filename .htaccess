@@ -1,0 +1,6 @@
+# Route everything into public/ and block private files (Hostinger / Apache)
+RewriteEngine On
+RewriteRule ^\.env - [F,L]
+RewriteRule ^(app|config|routes|modules|resources|storage|database)(/|$) - [F,L]
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
